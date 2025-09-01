@@ -36,4 +36,13 @@ export default class Utils {
     if(percent==100) return 90;
     else return percent
   }
+  static compactWeight(weight:number){
+    if(weight > 1000) return ((weight/1000)+(weight%1000)/1000).toFixed(1)+" t"
+    return weight+" kg"
+  }
+  static compactDimension(dimension:number){
+    if(dimension<100) return dimension.toFixed(1)
+    else if (dimension<1000) dimension.toFixed(2)
+    return dimension.toFixed(0)
+  }
 }
