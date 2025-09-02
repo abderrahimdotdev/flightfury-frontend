@@ -3,7 +3,7 @@ type CallbackFunction = (args: any) => any;
 type HttpRequestMethod = {method:"GET"} | { method:"POST",body:any} | {method:"PATCH",id:number} | {method:"DELETE",id:number}
 
 export default class Utils {
-  private static readonly base: string = "http://localhost:8080/api";
+  private static readonly base: string = "http://localhost:8080";
   static get(endpoint: string, callback: CallbackFunction) {
     this.fetch(endpoint, callback, {method:"GET"});
   }
