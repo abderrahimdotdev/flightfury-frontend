@@ -1,12 +1,13 @@
-import ContentWrapper from "./components/ContentWrapper";
-import Sidebar from "./components/Sidebar";
+import { Outlet } from "react-router";
+import Header from "./components/Header";
+
 function App() {
   return (
-    <>
-    <Sidebar/>
-    <ContentWrapper/>
-    </>
-); 
+    <div className="w-auto grow">
+      <Header />
+      <Outlet/>
+    </div>
+  );
 }
 
-export default App
+export default App;
