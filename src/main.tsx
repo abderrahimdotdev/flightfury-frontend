@@ -13,14 +13,12 @@ createRoot(document.getElementById("app")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App/>}>
-          <Route element={<Home/>} index/>
+        <Route path="/" element={<App />}>
+          <Route element={<Home />} index />
+          <Route path="home" element={<Home />} />
           <Route path="gallery">
             <Route index={true} element={<Gallery />} />
-            <Route
-              path=":icaoCode"
-              element={<AircraftDetails />}
-            />
+            <Route path=":icaoCode" element={<AircraftDetails />} />
             <Route path="add" element={<AddAircraft />} />
           </Route>
           <Route path="about" element={<About />} />
