@@ -2,10 +2,10 @@ import { Link, NavLink } from "react-router";
 
 export default function Header() {
   return (
-    <header className="w-[96%] mt-4 mb-10 mx-auto py-2 rounded-full flex flex-row min-h-[60px] items-center grow max-w-[1680px] relative bg-[#ffffffee] shadow-md border-1 border-white z-10">
+    <header className="w-[96%] mt-4 mb-9 mx-auto py-2 rounded-full flex flex-row min-h-[60px] items-center grow max-w-[1680px] relative bg-[#ffffffee] shadow-md border-1 border-white z-10">
       <nav className="grow flex items-center" id="logo">
         <img
-          src="/src/assets/images/logo.svg"
+          src="../src/assets/images/logo.svg"
           className="w-10 ml-6"
           alt="logo"
         />
@@ -56,7 +56,7 @@ export default function Header() {
                    "
       >
         <svg
-          className="w-6 h-6 text-gray-600 dark:text-gray-600 relative left-10"
+          className="w-6 h-6 text-gray-400 relative left-10 z-20"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="24"
