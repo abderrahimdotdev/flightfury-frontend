@@ -3,4 +3,4 @@ export type Manufacturer = {
     name:string,
     headquarters:string,
     foundingYear:number
-} | {}
+}
