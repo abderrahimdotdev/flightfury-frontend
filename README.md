@@ -6,6 +6,13 @@
 
 This project is the front-end part for an aviation application. It is a Single Page Application (SPA) designed to interact with the RESTful backend that you can find [here](#). Built using React v19, React Router, TypeScript, and Tailwind CSS. The application provides a clean, fast and type-safe user interface, leveraging React Router for seamless navigation and Tailwind CSS for modern, utility-first styling. 
 
+## 📸 Screenshots
+
+<p align="center">
+    <img width="48%" alt="" src="./app-screenshots/details-page.jpg">
+    <img width="48%" alt="" src="./app-screenshots/gallery-page.jpg">
+</p>
+
 ## ✅ Features
 - Single Page Application: Seamless client-side navigation using React Router v7.
 - Modern UI: Responsive and intuitive interface styled with Tailwind CSS.
@@ -43,10 +50,3 @@ aviation-frontend/
 ├── package.json              # Dependencies and scripts
 └── README.md                 # This file
 ```
-  
-## 📸 Screenshots
-
-<p align="center">
-    <img width="48%" alt="" src="./app-screenshots/details-page.jpg">
-    <img width="48%" alt="" src="./app-screenshots/gallery-page.jpg">
-</p>
