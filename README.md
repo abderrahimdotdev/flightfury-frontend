@@ -4,7 +4,7 @@
 
 ## 📖 Overview
 
-This project is the front-end part for an aviation application. It is a Single Page Application (SPA) designed to interact with the RESTful backend that you can find [here](#). Built using React v19, React Router, TypeScript, and Tailwind CSS. The application provides a clean, fast and type-safe user interface, leveraging React Router for seamless navigation and Tailwind CSS for modern, utility-first styling. 
+This project is the front-end for an aviation application. A Single Page Application (SPA) designed to interact with the RESTful backend that you can find [here](https://github.com/abderrahimdotdev/flightfury-backend). Built using React v19, React Router, TypeScript, and Tailwind CSS. The application provides a clean, fast and type-safe user interface, leveraging React Router for seamless navigation and Tailwind CSS for modern, utility-first styling. 
 
 ## 📸 Screenshots
 
