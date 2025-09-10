@@ -1,29 +1,16 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef } from "react";
+import animations from "../scripts/animations";
 
 gsap.registerPlugin(useGSAP);
 
 export default function () {
-  const container = useRef(null);
 
-  useGSAP(
-    () => {
-      const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, });
-      tl.set(".gradient-shadow", { opacity: 0, scale: .5 })
-
-      tl.from(container.current, { opacity: 0, rotateX: -90, duration: 1.1 })
-      tl.from(".fade-in", { opacity: 0, stagger: 0.09, }, "=-.33");
-      tl.to(".gradient-shadow", { opacity: 1, scale: 1, duration: 1 }, "=-1")
-      tl.from("#memoji", { opacity: 0, y: -6, scale: .95, ease: "sine.inOut", duration: .5, }, "=-.6");
-    },
-    { 
-      revertOnUpdate: true, 
-    }
-  );
+  animations.useAboutPageAnimation();
+  
   return (
     <div className="flex flex-row mx-auto w-[96%] max-w-[1620px] justify-center p-28 space-x-20">
-      <div className="" ref={container}>
+      <div className="content-wrapper">
         <div className="gradient-shadow bg-[linear-gradient(135deg,#8e44ad,#f39c12)] absolute w-full h-full left-0 top-0 -z-10 rounded-2xl blur-3xl"></div>
         <div className="p-24 bg-white flex flex-col relative rounded-2xl">
           <h1 className="fade-in text-5xl font-black mb-6">Hello</h1>
