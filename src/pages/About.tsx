@@ -22,7 +22,7 @@ export default function () {
             <li className="fade-in">👉<a href="https://github.com/abderrahimdotdev" className="font-bold" target="_blank">Github</a></li>
             <li className="fade-in">👉 <a href="https://www.linkedin.com/in/abderrahimdotdev" className="font-bold" target="_blank">LinkedIn</a></li>
           </ul>
-          <a href="https://github.com/abderrahimdotdev" className="fade-in text-xl font-bold" target="_blank">👨🏻‍💻 www.abderrahim.dev</a>
+          <a href="https://www.abderrahim.dev" className="fade-in text-xl font-bold" target="_blank">👨🏻‍💻 www.abderrahim.dev</a>
         </div>
       </div>
       <div className="max-w-[280px] flex flex-col justify-center relative after:absolute after:w-40 after:h-20 after:bg-[hsl(42,6%,50%)] after:rounded-full after:blur-xl after:bottom-8 after:left-1/2 after:-translate-x-1/2 after:-z-10" id="memoji">
