@@ -261,8 +261,47 @@ html {
   line-height: 1.15;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",sans-serif;
 }
-body{
-  /* background-image: linear-gradient(120deg, #ffe0d0, #fffbce, #ffe1dc, #e5fff7); */
-  /* background-image: linear-gradient(-90deg, #E3F2DF, #F5D5C0); */
-  /* background-image: linear-gradient(-90deg, hsl(107, 42%, 93%), hsl(24, 73%, 93%)); */
+@keyframes multiColors{
+0% {
+		background-position: 50% 50%;
+	}
+	25% {
+		background-position: 100% 50%;
+	}
+  50% {
+		background-position: 50% 100%;
+	}
+  75% {
+		background-position: 100% 0%;
+	}
+	100% {
+		background-position: 50% 50%;
+	}
 }
+/* .metrics::before{
+  background-image: (90deg,rgba(127,122,250,1),rgba(159,51,145,1),rgba(253,29,29,1),rgba(252,176,69,1));
+	background-size: 280% 280%;
+  animation-name: multiColors;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: backwards;
+  animation-iteration-count: infinite;
+} */
+
+nav a{
+  transition: all;
+  transition-duration: .2s;
+  transition-timing-function: ease-in-out;
+}
+a.active{
+  box-shadow: 0 0 5px #54361c40 inset;
+  background-color: #fbf4ee;
+  pointer-events: none;
+  cursor: default
+}
+
+.gradient-text{
+  -webkit-text-fill-color: transparent;
+}
+
+@import "tailwindcss";
