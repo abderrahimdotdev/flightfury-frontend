@@ -5,8 +5,8 @@ import svgr from "vite-plugin-svgr"
 // https://vite.dev/config/
 export default defineConfig({
   build:{
-    // cssMinify:'esbuild',
-    outDir:"dist"
+    cssMinify:'esbuild',
+    outDir:"dist",
   },
   plugins: [
     react(),
