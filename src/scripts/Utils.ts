@@ -1,38 +1,5 @@
-type CallbackFunction = (args: any) => any;
-
-type HttpRequestMethod =
-  | { method: "GET" }
-  | { method: "POST"; body: any }
-  | { method: "PATCH"; id: number }
-  | { method: "DELETE"; id: number };
-
-function Utils() {
-  const base: string = "http://";
-  
-  async function httpFetch(
-    endpoint: string,
-    callback: CallbackFunction,
-    requestMethod: HttpRequestMethod
-  ) {
-      try {
-        const response = await fetch(`${base}${endpoint}`, {
-          ...requestMethod,
-          headers: { "Content-Type": "application/json" },
-        });
-        if (!response.ok) {
-          throw new Error(`[HTTP ERROR] Status: ${response.status}`);
-        }
-        const data = await response.json();
-        callback(data);
-      } catch (error) {
-        console.log(error);
-        callback(error);
-      }
-    ;
-  }
-
-  return{
-      getDominantColorFromImage(imageObject: HTMLImageElement) {
+const utils = {
+  getDominantColorFromImage(imageObject: HTMLImageElement) {
     if (imageObject == null) return;
     const ctx = document.createElement("canvas").getContext("2d");
     if (!ctx) return;
@@ -43,30 +10,37 @@ function Utils() {
       ((1 << 24) + (i[0] << 16) + (i[1] << 8) + i[2]).toString(16).slice(1)
     );
   },
-  getPercentValue(val: number, maxValue: number) {
-    let percent = (val / maxValue) * 100;
+  toApproximatePercent(val: number, maxValue: number) {
+    let percent = (val / maxValue * 1.0) * 100;
     if (percent < 10) return 10;
     if (percent == 100) return 90;
     else return percent;
   },
-  compactWeight(weight: number) {
+  kgToTon(weight: number) {
     if (weight > 1000)
-      return (weight / 1000 + (weight % 1000) / 1000).toFixed(1) + " t";
-    return weight + " kg";
+      return (weight / 1000.0).toFixed(2);
+    return weight;
   },
-  compactDimension(dimension: number) {
-    if (dimension < 100) return dimension.toFixed(1);
-    else if (dimension < 1000) return dimension.toFixed(2);
-    return dimension.toFixed(0);
-  },
-  get(endpoint: string, callback: CallbackFunction) {
-    httpFetch(endpoint, callback, { method: "GET" });
-  },
-  post(endpoint: string, data: any, callback: CallbackFunction) {
-    console.log(data);
-    httpFetch(endpoint, callback, { method: "POST", body: data });
-  }
-  }
-}
 
-export default Utils();
+  createOverlay(background: string): HTMLElement {
+    const div = document.createElement("div");
+    div.className = "overlay";
+    const backgroundProperty: string = background.includes("gradient") ? "backgroundImage" : "backgroundColor";
+    const styles = {
+      position: "absolute",
+      [backgroundProperty]: background,
+      width: "100%",
+      height: "100%",
+      zIndex: "9999999",
+      right: "0",
+      top: "0",
+    }
+    for (let style in styles) {
+      div.style[style] = styles[style];
+    }
+    return div
+  },
+  
+};
+
+export default utils;
