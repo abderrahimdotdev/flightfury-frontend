@@ -1,69 +1,52 @@
-# React + TypeScript + Vite
+<p align="center">
+    <img width="50%" alt="FlightFury" src="./app-screenshots/logo.png">
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📖 Overview
 
-Currently, two official plugins are available:
+This project is the front-end part for an aviation application. It is a Single Page Application (SPA) designed to interact with the RESTful backend that you can find [here](#). Built using React v19, React Router, TypeScript, and Tailwind CSS. The application provides a clean, fast and type-safe user interface, leveraging React Router for seamless navigation and Tailwind CSS for modern, utility-first styling. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✅ Features
+- Single Page Application: Seamless client-side navigation using React Router v7.
+- Modern UI: Responsive and intuitive interface styled with Tailwind CSS.
+- Type Safety: Built with TypeScript for robust type checking and improved developer experience.
+- API Integration: Configured to connect with a backend API for data fetching and manipulation.
+- Modern Tooling: Uses Vite for fast development and optimized builds.
 
-## Expanding the ESLint configuration
+## ⚙️ Technologies Used
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React v19 (with Functional Components)
+- React Router v7 (for client-side routing)
+- TypeScript (for static type checking)
+- Tailwind CSS (for utility-first styling)
+- Vite v7 (for fast development experience)
+- ESLint and Prettier (for code linting and formatting)
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📁 Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+aviation-frontend/
+├── app-screenshots/          # Application screenshots
+├── src/
+│   ├── assets/               # Images, icons, etc.
+│   ├── components/           # Reusable React components
+│   ├── pages/                # Page components for routes
+│   ├── types/                # Common TypeScript type definitions
+│   ├── scripts/              # Utility functions 
+│   ├── App.tsx               # Main App component
+│   ├── main.tsx              # Entry point
+│   └── main.css              # Global styles
+├── .env                      # Environment variables
+├── tsconfig.json             # TypeScript configuration
+├── vite.config.ts            # Vite configuration (if used)
+├── tailwind.config.js        # Tailwind CSS configuration
+├── package.json              # Dependencies and scripts
+└── README.md                 # This file
 ```
+  
+## 📸 Screenshots
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+<p align="center">
+    <img width="48%" alt="" src="./app-screenshots/details-page.jpg">
+    <img width="48%" alt="" src="./app-screenshots/gallery-page.jpg">
+</p>
