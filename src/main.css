@@ -278,7 +278,7 @@ html {
 		background-position: 50% 50%;
 	}
 }
-/* .metrics::before{
+.metrics::before{
   background-image: (90deg,rgba(127,122,250,1),rgba(159,51,145,1),rgba(253,29,29,1),rgba(252,176,69,1));
 	background-size: 280% 280%;
   animation-name: multiColors;
@@ -286,7 +286,7 @@ html {
   animation-timing-function: ease-in-out;
   animation-fill-mode: backwards;
   animation-iteration-count: infinite;
-} */
+}
 
 nav a{
   transition: all;
