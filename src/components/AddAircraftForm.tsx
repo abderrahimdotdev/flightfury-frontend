@@ -1,8 +1,9 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import CloseIcon from "../assets/images/icons/close_icon.svg?react";
+import CloseIcon from "../assets/icons/close_icon.svg?react";
 import api from "../scripts/api";
+import animations from "../scripts/animations";
 
 gsap.registerPlugin(useGSAP);
 
@@ -10,10 +11,8 @@ type FormProps = {
   visible:boolean,
   onShow:any
 }
-
 export default function ({visible,onShow}:FormProps) {
   const [formData, setFormData] = useState({});
-  const formWrapper = useRef(null);
 
   const formHandler = () => {
     api.post("/aircrafts", JSON.stringify(formData), created);
@@ -22,23 +21,12 @@ export default function ({visible,onShow}:FormProps) {
     console.log(data);
   };
 
-  const fieldHandler = (field:ChangeEvent<HTMLInputElement>) => {
+  const fieldHandler = (field:ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     console.log(field.target.value);
     setFormData({ ...formData, [field.target.name]: field.target.value });
   };
   
-  useGSAP(() => {
-    if (visible) {
-      gsap.set("html", { overflow: "hidden" });
-      gsap.from(formWrapper.current, {
-        opacity: 0,
-        scale: 1.05,
-        ease: "power2.out",
-        duration: 0.5,
-      });
-    }
-    else gsap.set("html", { overflow: "visible" });
-  }, [visible]);
+  animations.useFormAnimation(visible);
 
   return (
     <div
@@ -46,10 +34,9 @@ export default function ({visible,onShow}:FormProps) {
       style={{ visibility: visible ? "visible" : "hidden" }}
     >
       <div
-        className="absolute w-1/2 max-w-[800px] mx-auto bg-[linear-gradient(135deg,#F2E5D9,#ffffff)] shadow-xl py-0 px-0 rounded-3xl left-1/2 top-1/2 -translate-1/2 border-2 border-white"
-        ref={formWrapper}
+        className="form-wrapper absolute w-1/2 max-w-[800px] mx-auto bg-[linear-gradient(135deg,#F2E5D9,#ffffff)] shadow-xl py-0 px-0 rounded-3xl left-1/2 top-1/2 -translate-1/2 border-2 border-white"
       >
-        <div className="flex flex-row justify-between items-center mb-4 py-4 px-6 mx-auto">
+        <div className="flex flex-row justify-between items-center mb-4 pt-4 pb-2 px-6 mx-auto">
           <h1 className="font-bold text-3xl text-center">
             Add to the gallery
           </h1>
@@ -108,6 +95,17 @@ export default function ({visible,onShow}:FormProps) {
                 onChange={fieldHandler}
                 className="px-3 py-2 border-1 border-[#828080] rounded-md focus:outline-0 focus:border-[#e0ccb8] focus:shadow-md hover:outline-0 font-bold bg-[#ffffff44]"
               />
+            </div>
+             <div className="flex flex-col space-y-2">
+              <label htmlFor="manufacturerId" className="font-medium text-[hsl(30,15%,33%)]">
+                Manufacturer
+              </label>
+              <select name="manufacturerId" id="manufacturerId" className="px-3 py-2 border-1 border-[#828080] rounded-md focus:outline-0 focus:border-[#e0ccb8] focus:shadow-md hover:outline-0 font-bold bg-[#ffffff44]"  onChange={fieldHandler}>
+                <option value={1}>Northrop</option>
+                <option value={2}>Boeing</option>
+                <option value={4}>Lockheed</option>
+                <option value={6}>Honda</option>
+              </select>
             </div>
             <div className="flex flex-col space-y-2">
               <label htmlFor="physicalClassEngine" className="font-medium text-[hsl(30,15%,33%)]">Physical Class Engine</label>
