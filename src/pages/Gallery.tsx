@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import type { AircraftsList } from "../types";
 import AircraftsGridView from "../components/AircraftsGridView";
 import AddAircraftForm from "../components/AddAircraftForm";
 import SortingIcon from "../assets/icons/sorting_icon.svg?react"
@@ -9,6 +8,7 @@ import PlusIcon from "../assets/icons/plus_icon.svg?react"
 import ChevronLeft from "../assets/icons/chevron-left_icon.svg?react"
 import ChevronRight from "../assets/icons/chevron-right_icon.svg?react"
 import api from "../scripts/api";
+import type { AircraftsList } from "../types/aircraft";
 
 export default function () {
   const [aircrafts, setAircrafts] = useState<AircraftsList>();

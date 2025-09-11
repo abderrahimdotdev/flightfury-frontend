@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import type { SingleAircraft } from "../types";
 import ArrowRight from "../assets/icons/arrow-right_icon.svg?react"
 import api from "../scripts/api";
 import animations from "../scripts/animations";
+import type { SingleAircraft } from "../types/aircraft";
 
 gsap.registerPlugin(useGSAP);
 
@@ -17,7 +17,7 @@ export default function () {
   
   animations.useHomePageAnimation([aircrafts])
 
-  const highlightItem: SingleAircraft = aircrafts?.at(0)
+  const highlightItem: SingleAircraft = aircrafts?.at(0)!
   if(!highlightItem) return;
 
   return (

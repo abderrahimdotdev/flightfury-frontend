@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import MetricsDashboard from "../components/MetricsDashboard";
-import type { SingleAircraft, Manufacturer } from "../types";
 import api from "../scripts/api";
 import animations from "../scripts/animations";
+import type { SingleAircraft } from "../types/aircraft";
+import type { Manufacturer } from "../types/manufacturer";
 
 gsap.registerPlugin(useGSAP);
 
