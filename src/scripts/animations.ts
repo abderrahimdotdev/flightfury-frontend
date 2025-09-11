@@ -6,7 +6,7 @@ const animations = {
     useHomePageAnimation: (dependencies: unknown[]) => {
         return useGSAP(() => {
             const highlightImg = document.getElementById("highlight-img");
-            if(!highlightImg) return;
+            if (!highlightImg) return;
             gsap.set(highlightImg, { opacity: 0, x: "+=6" });
             const tl = gsap.timeline({ defaults: { ease: "sine.inOut", }, });
 
@@ -54,9 +54,9 @@ const animations = {
                 });
             }
             else gsap.set("html", { overflow: "visible" });
-        }, { 
+        }, {
             revertOnUpdate: true,
-            dependencies:[visible]
+            dependencies: [visible]
         });
     },
     useAircraftsDetailsAnimation: (dependencies: unknown[]) => {
@@ -79,9 +79,9 @@ const animations = {
         }
         );
     },
-    useMetricsDashboardAnimaion: (dependencies:unknown[]) => {
+    useMetricsDashboardAnimaion: (dependencies: unknown[]) => {
         return useGSAP(() => {
-            const tl = gsap.timeline({defaults: {ease: "sine.inOut",delay: 1.6,},});
+            const tl = gsap.timeline({ defaults: { ease: "sine.inOut", delay: 1.6, }, });
             tl.from(".metrics-dashboard", {
                 opacity: 0,
                 y: 25,
@@ -113,9 +113,14 @@ const animations = {
                 },
             });
         }, {
-            revertOnUpdate:true,
-            dependencies:dependencies
+            revertOnUpdate: true,
+            dependencies: dependencies
         });
     },
+    useHeaderAnimation: () => {
+        useGSAP(() => {
+            gsap.from("header", { scale: .92, duration: .5, opacity: 0, ease: "power2.out" });
+        });
+    }
 }
 export default animations;

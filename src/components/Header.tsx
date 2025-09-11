@@ -1,13 +1,15 @@
-import { useGSAP } from "@gsap/react";
 import SearchIcon from "../assets/icons/search_icon.svg?react";
 import { Link, NavLink } from "react-router";
+import animations from "../scripts/animations";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+
+gsap.registerPlugin(useGSAP)
 
 export default function Header() {
 
-  useGSAP(()=>{
-    gsap.from("header",{scale:.92,duration:.5,opacity:0,ease:"power2.out"});
-  })
+  animations.useHeaderAnimation();
+
   return (
     <header className="w-[96%] mt-4 mb-9 mx-auto py-2 rounded-full flex flex-row min-h-[60px] items-center grow max-w-[1680px] relative bg-[#ffffffee] shadow-md border-1 border-white z-10">
       <img src="../src/assets/logo.svg" className="w-10 ml-6" alt="logo" />
