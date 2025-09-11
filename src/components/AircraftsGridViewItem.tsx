@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import type { SingleAircraft } from "../types";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import utils from "../scripts/utils";
+import type { SingleAircraft } from "../types/aircraft";
 
 gsap.registerPlugin(useGSAP);
 

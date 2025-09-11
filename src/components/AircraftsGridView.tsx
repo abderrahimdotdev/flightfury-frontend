@@ -1,7 +1,7 @@
-import type { SingleAircraft } from "../types";
 import gsap from "gsap";
 import AircraftsGridViewItem from "./AircraftsGridViewItem";
 import { useGSAP } from "@gsap/react";
+import type { SingleAircraft } from "../types/aircraft";
 
 type GridViewProps = {
   aircrafts: SingleAircraft[]
