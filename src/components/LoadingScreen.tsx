@@ -21,7 +21,7 @@ export default function ({onDone}:LoadingScreenProps) {
         ease:"power2.in",
       },
     });
-    tl.from(".intro-logo",{scale:1.1,opacity:0,duration:2})
+    tl.from(".intro-logo",{scale:1.2,opacity:0,duration:1.5,ease:"power1.in"})
     tl.to(".overlay",{x:0,duration:1.8,delay:.8},"=-.7")
     tl.to(".overlay",{borderRadius:0,duration:.7},"=-.7")
   })
