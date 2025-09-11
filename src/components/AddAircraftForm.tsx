@@ -22,7 +22,18 @@ export default function ({visible,onShow}:FormProps) {
   };
 
   const fieldHandler = (field:ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    console.log(field.target.value);
+    
+    if(field.target.nodeName.toLowerCase() === "select"){
+      if(!field?.nativeEvent?.target ) return;
+
+      const selectedOption:HTMLOptionElement = field.nativeEvent.target[field.nativeEvent.target.selectedIndex]
+      setFormData({
+         ...formData, 
+         [field.target.name]: field.target.value,
+         manufacturer: selectedOption.text
+         });
+    }
+    else 
     setFormData({ ...formData, [field.target.name]: field.target.value });
   };
   
