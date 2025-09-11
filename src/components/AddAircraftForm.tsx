@@ -105,6 +105,9 @@ export default function ({visible,onShow}:FormProps) {
                 <option value={2}>Boeing</option>
                 <option value={4}>Lockheed</option>
                 <option value={6}>Honda</option>
+                <option value={7}>Soukhoï</option>
+                <option value={8}>North American Aviation</option>
+                <option value={9}>CASA</option>
               </select>
             </div>
             <div className="flex flex-col space-y-2">
